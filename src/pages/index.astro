@@ -4,6 +4,7 @@ import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
 import siteConfig from "../../content/site.json";
 import Card from "@/components/Card.astro";
+import GlassButton from "@/components/GlassButton.astro";
 import PostCard from "../components/PostCard.astro";
 import BigAvatar from "@/components/avatar.svg";
 
@@ -30,7 +31,8 @@ const posts = (await getCollection("blog"))
                     <strong> Contact me: </strong>
                 </p>
                 <div id="contact">
-                    <a
+                    <GlassButton
+                        size="icon"
                         class="icon-link"
                         href="https://github.com/haruki-nikaidou"
                         target="_blank"
@@ -41,16 +43,18 @@ const posts = (await getCollection("blog"))
                             width={32}
                             height={32}
                         />
-                    </a>
-                    <a
+                    </GlassButton>
+                    <GlassButton
+                        size="icon"
                         class="icon-link"
                         href="https://bsky.app/profile/nkdharuki.bsky.social"
                         target="_blank"
                         aria-label="Blue Sky"
                     >
                         <Icon name="logos:bluesky" width={32} height={32} />
-                    </a>
-                    <a
+                    </GlassButton>
+                    <GlassButton
+                        size="icon"
                         class="icon-link"
                         href="https://matrix.to/#/@nikaidou_haruki:matrix.org"
                         target="_blank"
@@ -61,22 +65,23 @@ const posts = (await getCollection("blog"))
                             width={32}
                             height={32}
                         />
-                    </a>
-                    <a class="icon-link" href="https://misskey.io/@nkdharuki">
+                    </GlassButton>
+                    <GlassButton size="icon" class="icon-link" href="https://misskey.io/@nkdharuki">
                         <Icon
                             name="simple-icons:misskey"
                             width={32}
                             height={32}
                         />
-                    </a>
-                    <a
+                    </GlassButton>
+                    <GlassButton
+                        size="icon"
                         class="icon-link"
                         href="https://www.reddit.com/user/Acrobatic-Cat-2005/"
                         target="_blank"
                         aria-label="reddit"
                     >
                         <Icon name="logos:reddit-icon" width={32} height={32} />
-                    </a>
+                    </GlassButton>
                 </div>
             </div>
         </section>
@@ -167,12 +172,7 @@ const posts = (await getCollection("blog"))
     }
 
     .icon-link {
-        display: block;
-        height: 2rem;
-        width: 2rem;
-        & > * {
-            display: inline;
-        }
+        padding: 0.375rem;
     }
 
     [data-icon="simple-icons:misskey"] {

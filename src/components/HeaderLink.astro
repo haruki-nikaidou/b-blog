@@ -1,26 +1,22 @@
 ---
-import type {HTMLAttributes} from 'astro/types';
-import '@/styles/button.scss'
-import {clsx} from "clsx";
+import type { HTMLAttributes } from "astro/types";
 
-type Props = HTMLAttributes<'a'>;
+type Props = HTMLAttributes<"a">;
 
-const {href, class: className, ...props} = Astro.props;
+const { href, class: className, ...props } = Astro.props;
 
-const {pathname} = Astro.url;
+const { pathname } = Astro.url;
 const subpath = pathname.match(/[^\/]+/g);
-const isActive = href === pathname || href === '/' + subpath?.[0];
+const isActive = href === pathname || href === "/" + subpath?.[0];
 ---
 
 <a
-    href={href?.toString()}
-    target='_self'
-    class={clsx(
-        className,
-        'md link-button',
-        isActive ? 'button-solid-primary' : 'button-light-primary'
-    )}
-    {...props}
+  href={href?.toString()}
+  class:list={["lg-tab", className]}
+  data-lg-tab
+  aria-current={isActive ? "page" : undefined}
+  draggable="false"
+  {...props}
 >
-  <slot/>
+  <slot />
 </a>

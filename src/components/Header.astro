@@ -2,33 +2,31 @@
 import HeaderLink from './HeaderLink.astro';
 import siteConfig from '../../content/site.json';
 import "@/styles/components.scss";
-import {clsx} from "clsx";
+import Card from './Card.astro';
+import GlassTabs from './GlassTabs.astro';
 import ThemeToggle from './ThemeToggle.svelte';
 
 const SITE_TITLE = siteConfig.title;
 ---
 
-<header
-    class={clsx(
-        "head-container",
-        'card',
-    )}
->
-  <nav>
+<Card as="header" class="head-container">
+  <div class="header-row">
     <h1>
       <a href="/" id="title" class="link">
         {SITE_TITLE}
       </a>
     </h1>
     <div class="internal-links">
-      <HeaderLink href="/">Home</HeaderLink>
-      <HeaderLink href="/blog">Blog</HeaderLink>
-      <HeaderLink href="/tag">Tags</HeaderLink>
-      <HeaderLink href="http://blog-jp.plr.moe/">日本語</HeaderLink>
+      <GlassTabs label="Site">
+        <HeaderLink href="/">Home</HeaderLink>
+        <HeaderLink href="/blog">Blog</HeaderLink>
+        <HeaderLink href="/tag">Tags</HeaderLink>
+        <HeaderLink href="http://blog-jp.plr.moe/">日本語</HeaderLink>
+      </GlassTabs>
       <ThemeToggle client:load/>
     </div>
-  </nav>
-</header>
+  </div>
+</Card>
 
 
 <style>
@@ -50,7 +48,7 @@ const SITE_TITLE = siteConfig.title;
         text-decoration: underline;
     }
 
-    nav {
+    .header-row {
         padding: 0 0.5rem;
         display: flex;
         align-items: center;

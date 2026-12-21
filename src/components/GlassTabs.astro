@@ -1,0 +1,15 @@
+---
+import "@/styles/glass.scss";
+
+/** A glass tab bar of `GlassTab` links; the current one sits on the selection pill. */
+interface Props {
+  label: string;
+  class?: string;
+}
+
+const { label, class: className } = Astro.props;
+---
+
+<nav class:list={["lg-surface", "lg-tabs", className]} data-lg="tabs" aria-label={label}>
+  <slot />
+</nav>

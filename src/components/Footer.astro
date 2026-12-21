@@ -1,18 +1,13 @@
 ---
 import siteConfig from '../../content/site.json';
 import "@/styles/components.scss";
-import {clsx} from "clsx";
+import Card from './Card.astro';
 
 const today = new Date();
 const COPYRIGHT_NAME = siteConfig.copyright_name;
 ---
 
-<footer
-    id="footer-container"
-    class={clsx(
-      "card",
-    )}
->
+<Card as="footer" id="footer-container">
   <p>
     &copy; {today.getFullYear()} by {COPYRIGHT_NAME}
   </p>
@@ -25,7 +20,7 @@ const COPYRIGHT_NAME = siteConfig.copyright_name;
     <a href="https://www.pixiv.net/artworks/142463860" class="link only-light">Pixiv: 142463860</a>
     <a href="https://www.pixiv.net/artworks/141710833" class="link only-dark">Pixiv: 141710833</a>
   </p>
-</footer>
+</Card>
 
 <style lang="scss">
   #footer-container {
