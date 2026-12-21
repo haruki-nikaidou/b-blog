@@ -1,32 +1,16 @@
 ---
-import {clsx} from "clsx";
-interface Props extends HTMLAttributes<'div'> {
-  darkMode?: boolean;
-  shadow?: boolean;
-  borderless?: boolean;
-}
-import "../styles/components.scss";
-import {type HTMLAttributes} from "astro/types";
+import type { HTMLAttributes } from "astro/types";
+import "@/styles/glass.scss";
 
-const {
-  darkMode = false,
-  shadow = true,
-  borderless = false,
-  ...props
-} = Astro.props;
+interface Props extends HTMLAttributes<"div"> {
+  as?: "div" | "header" | "footer" | "section";
+  /** How tinted the glass is; "tinted" gives long text a steadier face to sit on. */
+  tint?: "clear" | "default" | "tinted";
+}
+
+const { as: Element = "div", tint, class: className, ...props } = Astro.props;
 ---
 
-<div
-    class={
-        clsx(
-            props.class,
-            'card',
-            darkMode && 'dark-mode',
-            shadow || 'no-shadow',
-            borderless && 'borderless'
-        )
-    }
-    {...props}
->
+<Element class:list={["lg-surface", "lg-card", className]} data-lg="surface" data-lg-tint={tint} {...props}>
   <slot />
-</div>
+</Element>

@@ -11,26 +11,3 @@
     background-color: color-mix(in srgb, var(--color-highlight), transparent 70%);
   }
 }
-
-
-.card {
-  padding: 1rem;
-  border-radius: 1rem;
-  background-color: color-mix(in srgb, var(--color-card), transparent 25%);
-  backdrop-filter: blur(24px);
-
-  border: none;
-  box-shadow: 0.125rem 0.125rem 0.5rem color-mix(in srgb, var(--color-muted-foreground), transparent 80%);
-
-  >*:not(:last-child) {
-    margin-bottom: 0.5rem;
-  }
-
-  &.borderless {
-    border: none;
-  }
-
-  &.no-shadow {
-    box-shadow: none;
-  }
-}

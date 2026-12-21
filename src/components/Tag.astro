@@ -1,4 +1,6 @@
 ---
+import GlassButton from "./GlassButton.astro";
+
 interface Props {
   tag: string;
 }
@@ -7,18 +9,10 @@ const { tag } = Astro.props;
 const encodedTag = encodeURIComponent(tag);
 ---
 
-<a class="tag" href={`/tag/${encodedTag}`}>{tag}</a>
+<GlassButton class="tag" size="sm" href={`/tag/${encodedTag}`}>{tag}</GlassButton>
 
 <style>
   .tag {
-    display: inline-block;
-    padding: 0.125rem 0.5rem;
-    border-radius: 5rem;
-    background-color: color-mix(in srgb, var(--color-card), transparent 30%);
     color: var(--color-muted-foreground);
-    font-size: 0.75rem;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background-color 0.25s ease-in-out;
   }
 </style>

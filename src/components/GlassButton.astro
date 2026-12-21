@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import "@/styles/glass.scss";
+
+/** A link that looks and moves like a glass button. */
+interface Props extends HTMLAttributes<"a"> {
+  href: string;
+  size?: "sm" | "md" | "icon";
+}
+
+const { size = "md", class: className, ...props } = Astro.props;
+---
+
+<a class:list={["lg-surface", "lg-button", size, className]} data-lg="button" {...props}>
+  <span data-lg-face><slot /></span>
+</a>

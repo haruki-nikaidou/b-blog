@@ -30,7 +30,7 @@ const {
   description={description}
   image={heroImageId ? imageDeliveryUrl(heroImageId, "small") : undefined}
 >
-  <Card>
+  <Card tint="tinted" class="article-card">
     {
       heroImageId && (
         <img
@@ -151,6 +151,11 @@ const {
     height: 100%;
     object-fit: cover;
     aspect-ratio: 21/9;
+  }
+
+  // Long text reads over a steadier face: the glass leans towards the card color.
+  .article-card {
+    --lg-tint: color-mix(in srgb, var(--color-card) 50%, transparent);
   }
 
   .footer-card {

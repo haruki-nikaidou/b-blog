@@ -1,71 +1,67 @@
 ---
 import HeaderLink from './HeaderLink.astro';
 import siteConfig from '../../content/site.json';
-import "@/styles/components.scss";
-import {clsx} from "clsx";
+import GlassButton from './GlassButton.astro';
+import GlassTabs from './GlassTabs.astro';
 import ThemeToggle from './ThemeToggle.svelte';
 
 const SITE_TITLE = siteConfig.title;
 ---
 
-<header
-    class={clsx(
-        "head-container",
-        'card',
-    )}
->
-  <nav>
-    <h1>
-      <a href="/" id="title" class="link">
-        {SITE_TITLE}
-      </a>
-    </h1>
-    <div class="internal-links">
+<header class="site-header">
+  <GlassButton href="/" class="site-title">{SITE_TITLE}</GlassButton>
+  <div class="actions">
+    <GlassTabs label="Site">
       <HeaderLink href="/">Home</HeaderLink>
       <HeaderLink href="/blog">Blog</HeaderLink>
       <HeaderLink href="/tag">Tags</HeaderLink>
       <HeaderLink href="http://blog-jp.plr.moe/">日本語</HeaderLink>
-      <ThemeToggle client:load/>
-    </div>
-  </nav>
+    </GlassTabs>
+    <ThemeToggle client:load/>
+  </div>
 </header>
 
-
 <style>
-    .head-container {
-        border-radius: 0 0 0.75rem 0.75rem;
-
-        padding: 0.75rem;
-    }
-
-    h1 > #title {
-        font-size: 2rem;
-    }
-
-    #title {
-        text-decoration: none;
-    }
-
-    #title:hover {
-        text-decoration: underline;
-    }
-
-    nav {
-        padding: 0 0.5rem;
+    .site-header {
+        /* The tab bar's height: its tabs plus its padding. Every control in the bar shares it. */
+        --control-height: calc(2.25rem + 8px);
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        max-width: 90rem;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        width: 100%;
+        /* Lined up with the article card: the same max width and inset as the article's main. */
+        max-width: 70rem;
         margin: 0 auto;
-        flex-wrap: wrap;
-        gap: 1rem;
+        padding: 0.75rem 1rem;
     }
 
-    .internal-links {
-        height: 100%;
+    .site-title {
+        min-height: var(--control-height);
+        padding-inline: 1.25rem;
+        color: var(--color-foreground);
+        font-size: 1.25rem;
+        font-weight: 700;
+    }
+
+    .actions {
         display: flex;
         align-items: center;
-        gap: .5rem;
         flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        /* Stays on the right, also when it wraps below the title. */
+        margin-left: auto;
+    }
+
+    .actions :global(.lg-button) {
+        min-width: var(--control-height);
+        min-height: var(--control-height);
+    }
+
+    @media (max-width: 480px) {
+        .actions :global(.lg-tab) {
+            padding-inline: 0.55rem;
+        }
     }
 </style>

@@ -1,56 +1,76 @@
 ---
 import siteConfig from '../../content/site.json';
 import "@/styles/components.scss";
-import {clsx} from "clsx";
+import Card from './Card.astro';
 
 const today = new Date();
 const COPYRIGHT_NAME = siteConfig.copyright_name;
 ---
 
-<footer
-    id="footer-container"
-    class={clsx(
-      "card",
-    )}
->
-  <p>
-    &copy; {today.getFullYear()} by {COPYRIGHT_NAME}
-  </p>
-  <p>
-    Licensed under
-    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="link">CC BY-NC-SA 4.0</a>
-  </p>
-  <p>
-    The background image is from
-    <a href="https://www.pixiv.net/artworks/142463860" class="link only-light">Pixiv: 142463860</a>
-    <a href="https://www.pixiv.net/artworks/141710833" class="link only-dark">Pixiv: 141710833</a>
-  </p>
+<footer class="site-footer">
+  <Card class="footer-card">
+    <p>
+      The background image is from
+      <a href="https://www.pixiv.net/artworks/142463860" class="link only-light">Pixiv: 142463860</a>
+      <a href="https://www.pixiv.net/artworks/141710833" class="link only-dark">Pixiv: 141710833</a>
+    </p>
+    <div class="footer-row">
+      <p>&copy; {today.getFullYear()} by {COPYRIGHT_NAME}</p>
+      <p class="license">
+        Licensed under
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="link">CC BY-NC-SA 4.0</a>
+      </p>
+    </div>
+  </Card>
 </footer>
 
 <style lang="scss">
-  #footer-container {
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-
-    * {
-      margin-bottom: 0;
-    }
+  .site-footer {
+    width: 100%;
+    /* The header's width and inset, so the card lines up with the header and the article card. */
+    max-width: 70rem;
+    margin: 0 auto;
+    padding-inline: 1rem;
   }
 
-  footer {
-    text-align: center;
+  .footer-card {
+    /* Sits on the bottom edge of the page. */
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  p {
+    margin: 0;
+    /* The size of the tag buttons. */
+    font-size: 0.75rem;
+  }
+
+  a {
+    /* "Pixiv: 141710833" wraps as one piece on narrow screens. */
+    white-space: nowrap;
+  }
+
+  .footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+
+  .license {
+    /* Stays on the right, also when it wraps below the copyright. */
+    margin-left: auto;
   }
 
   .only-light {
     display: inline;
-    html.dark & {
+    :global(html.dark) & {
       display: none;
     }
   }
 
   .only-dark {
     display: none;
-    html.dark & {
+    :global(html.dark) & {
       display: inline;
     }
   }

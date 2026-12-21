@@ -1,6 +1,7 @@
 <script lang="ts">
     import { onMount } from "svelte";
-    import Icon from "@iconify/svelte"
+    import Icon from "@iconify/svelte";
+    import GlassButton from "./GlassButton.svelte";
 
     const KEY = "\u{1090C}theme";
 
@@ -24,9 +25,9 @@
     }
 </script>
 
-<button
+<GlassButton
+    size="icon"
     onclick={toggleTheme}
-    class="button-light-primary md dark-mode-switch"
     aria-label={isDark ? "Change to light mode" : "Change to dark mode"}
 >
     {#if isDark}
@@ -34,13 +35,4 @@
     {:else}
         <Icon icon="mingcute:moon-fill" width={20} height={20} />
     {/if}
-</button>
-
-<style lang="scss">
-    .dark-mode-switch.button-light-primary {
-        padding: 0.5rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-</style>
+</GlassButton>

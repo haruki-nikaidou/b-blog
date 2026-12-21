@@ -2,91 +2,62 @@
 import Card from "./Card.astro";
 import TagList from "./TagList.astro";
 import {imageDeliveryUrl} from "@/utils";
-import "@/styles/components.scss";
 import '@/styles/global.scss';
 
 interface Props {
     slug: string
     heroImageId?: string
     title: string
+    description: string
     pubDate: Date,
     tags: string[]
     updatedDate?: Date
 }
 
-const {slug, heroImageId, title, pubDate, updatedDate, tags} = Astro.props
-
+const {slug, heroImageId, title, description, pubDate, updatedDate, tags} = Astro.props
+const href = `/blog/${slug}`
 ---
 
-<Card
-    class="post-card"
->
-    <a
-        class='img-container'
-        href={`/blog/${slug}`}
-    >
-        {heroImageId && <img src={imageDeliveryUrl(heroImageId, 'small')} alt={title} loading="lazy"/>}
-    </a>
-    <h4>
-        <a class="link" href={`/blog/${slug}`}>
-            {title}
+<Card class="post-card">
+    {heroImageId && (
+        <a class="img-container" href={href} tabindex="-1" aria-hidden="true">
+            <img src={imageDeliveryUrl(heroImageId, 'small')} alt="" loading="lazy"/>
         </a>
-    </h4>
-    <TagList tags={tags} />
-    <div class="date-container">
-        <p class="date">
-            {updatedDate && "Published at "}{pubDate.toLocaleDateString()}
+    )}
+    <div class="body">
+        <h3 class="title">
+            <a href={href}>{title}</a>
+        </h3>
+        {description && <p class="description">{description}</p>}
+        <TagList tags={tags} />
+        <p class="dates">
+            <span>Published <time datetime={pubDate.toISOString()}>{pubDate.toLocaleDateString()}</time></span>
+            {updatedDate && <span>Updated <time datetime={updatedDate.toISOString()}>{updatedDate.toLocaleDateString()}</time></span>}
         </p>
-        {
-            updatedDate && (
-                <p class="date">
-                    Updated at: {updatedDate.toLocaleDateString()}
-                </p>
-            )
-        }
     </div>
 </Card>
 
 <style lang="scss">
-    @use "../styles/colors.scss";
-
     .post-card {
         display: flex;
-        flex-direction: column;
-        gap: .5rem;
-        justify-content: space-between;
-        *:not(:last-child) {
+        align-items: center;
+        gap: 1.25rem;
+
+        /* The card's own child spacing is replaced by the gaps here. */
+        & > .img-container,
+        & > .body {
             margin: 0;
-        }
-    
-        padding-bottom: .5rem;
-
-        & > h4 {
-            margin-top: 1rem;
-        }
-
-        a {
-            text-decoration: none;
-        }
-    }
-
-    .date-container {
-        .date {
-            color: var(--color-muted-foreground);
-            font-size: 0.875rem;
         }
     }
 
     .img-container {
+        flex: 0 0 20rem;
         aspect-ratio: 16/9;
         overflow: clip;
-        display: flex;
-        justify-content: center;
-        align-items: center;
         border-radius: 0.75rem;
-        cursor: pointer;
 
         img {
+            display: block;
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -94,6 +65,60 @@ const {slug, heroImageId, title, pubDate, updatedDate, tags} = Astro.props
             &:hover {
                 transform: scale(1.2);
             }
+        }
+    }
+
+    .body {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        text-align: left;
+    }
+
+    .title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1.3;
+
+        a {
+            color: var(--color-foreground);
+            text-decoration: none;
+            &:hover {
+                text-decoration: underline;
+                text-underline-offset: 0.15em;
+            }
+        }
+    }
+
+    .description {
+        font-size: 0.875rem;
+        color: var(--color-foreground);
+    }
+
+    .dates {
+        font-size: 0.75rem;
+        &, * {
+            color: var(--color-muted-foreground);
+        }
+
+        span + span::before {
+            content: "·";
+            margin-inline: 0.5em;
+        }
+    }
+
+    /* Too narrow for the image beside the text: the image goes above it. */
+    @media (max-width: 600px) {
+        .post-card {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .img-container {
+            flex-basis: auto;
         }
     }
 </style>

@@ -14,7 +14,7 @@ const posts = (await getCollection("blog"))
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
-<RootLayout title={SITE_TITLE} description={SITE_DESCRIPTION} width="lg">
+<RootLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
     <section>
         {posts.map((post) => <PostCard {...post.data} slug={post.id} />)}
     </section>
@@ -22,11 +22,8 @@ const posts = (await getCollection("blog"))
 
 <style>
     section {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(20em, 1fr));
+        display: flex;
+        flex-direction: column;
         gap: 1rem;
-        max-width: 90rem;
-        margin: 2rem auto;
-        padding: 2rem;
     }
 </style>
